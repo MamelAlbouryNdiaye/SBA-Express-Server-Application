@@ -46,6 +46,14 @@ app.post("/api/users", (req, res) => {
   res.status(201).json(user);
 });
 
+            ////// POSTS /////////
+app.get("/api/posts", (req, res) => {
+  let result = posts;
+  if (req.query.title) {
+    result = result.filter(p => p.title.toLowerCase().includes(req.query.title.toLowerCase()));
+  }
+  res.json(result);
+});
 
 
 app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
