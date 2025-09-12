@@ -114,5 +114,18 @@ app.delete("/api/posts/:id", (req, res) => {
   res.status(204).send();
 });
 
+// //////////////////  COMMENTS  ///////////////////// 
+app.get("/api/comments", (req, res) => res.json(comments));
+app.post("/api/comments", (req, res) => {
+  const comment = { id: comments.length + 1, text: req.body.text, postId: Number(req.body.postId) };
+  comments.push(comment);
+  res.status(201).json(comment);
+});
+
+//////////////// Error handling middleware //////////////
+app.use((err, req, res, next) => {
+  console.error("Error:", err.message);
+  res.status(500).json({ error: "Internal Server Error" });
+});
 
 app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
