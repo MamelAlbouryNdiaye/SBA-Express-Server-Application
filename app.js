@@ -1,7 +1,7 @@
 const express = require("express");
 const path = require("path")
 const app = express();
-const PORT = 3002;
+const port = process.env.PORT || 3002;
 
 // --- Data in memory ---
 let users = [
@@ -128,4 +128,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Internal Server Error" });
 });
 
-app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
+
+
+app.listen(port, () => console.log(`http://localhost:${port}`));
