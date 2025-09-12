@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Blog</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <%- include('./partials/nav.ejs')%>
+
+  <div class="container">
+    <h1>Mini Blog</h1>
+    
+
+    <h2>Create a New Post</h2>
+    <form action="/api/posts" method="POST">
+      <input type="text" name="title" placeholder="Title" required />
+      <textarea name="content" placeholder="Content" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+
+    <h2>All Posts</h2>
+    <ul>
+      <% posts.forEach(p => { %>
+        <li>
+          <strong><%= p.title %></strong>: <%= p.content %>
+          <ul>
+            <% comments.filter(c => c.postId === p.id).forEach(c => { %>
+              <li><%= c.text %></li>
+            <% }) %>
+          </ul>
+        </li>
+      <% }) %>
+    </ul>
+    <p>Page rendered at: <%= requestTime %></p>
+  </div>
+  
+</body>
+</html>
