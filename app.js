@@ -101,5 +101,18 @@ app.post("/api/posts", (req, res) => {
   res.status(201).json(post);
 });
 
+app.patch("/api/posts/:id", (req, res) => {
+  const post = posts.find(p => p.id == req.params.id);
+  if (!post) return res.status(404).json({ error: "Not found" });
+  Object.assign(post, req.body);
+  res.json(post);
+});
+
+
+app.delete("/api/posts/:id", (req, res) => {
+  posts = posts.filter(p => p.id != req.params.id);
+  res.status(204).send();
+});
+
 
 app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
