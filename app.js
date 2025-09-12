@@ -3,6 +3,35 @@ const path = require("path")
 const app = express();
 const PORT = 3002;
 
+// --- Data in memory ---
+let users = [
+    { id: 1, 
+      name: "Seraj Wahaj"
+     },
+    { id: 2, 
+      name: "Bod Dylan"
+     },
+     { id: 3, 
+      name: "Jeje"
+     },
+     { id: 4, 
+      name: "Aly"
+     },
+     { id: 5, 
+      name: "Prevech"
+     },
+];
+let posts = [
+    { id: 1, title: "Singer",
+     content: "Vivo per ley", userId: 1
+    
+    }];
+let comments = [
+    { id: 1, 
+     text: "Good vibes", 
+     postId: 1 
+    }];
+
 
 /////////////////// Middleware /////////////////////////
 app.use(express.urlencoded({ extended: true }));
@@ -61,6 +90,16 @@ app.get("/api/posts/:id", (req, res) => {
   res.json(post);
 });
 
+app.post("/api/posts", (req, res) => {
+  const post = {
+     id: posts.length + 1,
+     title: req.body.title, 
+     content: req.body.content, 
+     userId: 1 
+    };
+  posts.push(post);
+  res.status(201).json(post);
+});
 
 
 app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
